@@ -1,0 +1,84 @@
+/* File: src/main/resources/css/application.css */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.header {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-padding: 8 15 8 15;
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+}
+
+.button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.button-primary {
+    -fx-background-color: #27ae60;
+}
+
+.button-primary:hover {
+    -fx-background-color: #229954;
+}
+
+.button-danger {
+    -fx-background-color: #e74c3c;
+}
+
+.button-danger:hover {
+    -fx-background-color: #c0392b;
+}
+
+.table-view {
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3498db;
+}
+
+.text-field, .combo-box, .date-picker {
+    -fx-pref-height: 35;
+    -fx-font-size: 14;
+}
+
+.label {
+    -fx-font-size: 14;
+    -fx-text-fill: #2c3e50;
+}
+
+.titled-pane {
+    -fx-text-fill: #2c3e50;
+}
+
+.titled-pane .title {
+    -fx-font-weight: bold;
+}
+
+.status-bar {
+    -fx-padding: 10;
+    -fx-background-color: #ecf0f1;
+    -fx-text-fill: #7f8c8d;
+}

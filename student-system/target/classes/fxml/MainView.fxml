@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.student.controller.MainController"
+      spacing="10"
+      stylesheets="@../css/application.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header -->
+    <Label text="Student Registration System" styleClass="header">
+        <font>
+            <Font size="24" name="Arial Bold"/>
+        </font>
+    </Label>
+
+    <Separator/>
+
+    <!-- Search Bar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Search:"/>
+        <TextField fx:id="txtSearch" HBox.hgrow="ALWAYS" promptText="Search by name, ID, email or course..."/>
+        <Button fx:id="btnSearch" text="Search" onAction="#handleSearch"/>
+        <Button fx:id="btnRefresh" text="Refresh" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- Student Table -->
+    <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colStudentId" text="Student ID" prefWidth="100"/>
+            <TableColumn fx:id="colName" text="Name" prefWidth="150"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+            <TableColumn fx:id="colPhone" text="Phone" prefWidth="120"/>
+            <TableColumn fx:id="colCourse" text="Course" prefWidth="150"/>
+            <TableColumn fx:id="colGpa" text="GPA" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <!-- Form Section -->
+    <TitledPane text="Student Details" animated="false" expanded="true">
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- Row 1 -->
+            <Label text="Student ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtStudentId" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="e.g., STU001"/>
+
+            <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtName" GridPane.rowIndex="0" GridPane.columnIndex="3" promptText="Full Name"/>
+
+            <!-- Row 2 -->
+            <Label text="Email:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtEmail" GridPane.rowIndex="1" GridPane.columnIndex="1" promptText="email@example.com"/>
+
+            <Label text="Phone:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtPhone" GridPane.rowIndex="1" GridPane.columnIndex="3" promptText="Phone number"/>
+
+            <!-- Row 3 -->
+            <Label text="Course:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbCourse" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="Select course"/>
+
+            <Label text="Enrollment Date:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <DatePicker fx:id="dpEnrollmentDate" GridPane.rowIndex="2" GridPane.columnIndex="3" promptText="YYYY-MM-DD"/>
+
+            <!-- Row 4 -->
+            <Label text="GPA:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtGpa" GridPane.rowIndex="3" GridPane.columnIndex="1" promptText="0.0 - 4.0"/>
+
+            <!-- Buttons Row -->
+            <HBox spacing="10" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="4">
+                <Button fx:id="btnAdd" text="Add Student" onAction="#handleAddStudent" styleClass="button-primary"/>
+                <Button fx:id="btnUpdate" text="Update Student" onAction="#handleUpdateStudent" disable="true"/>
+                <Button fx:id="btnDelete" text="Delete Student" onAction="#handleDeleteStudent" disable="true"/>
+                <Button fx:id="btnClear" text="Clear Form" onAction="#handleClear"/>
+            </HBox>
+        </GridPane>
+    </TitledPane>
+
+    <!-- Status Bar -->
+    <Label styleClass="status-bar">
+        <text>Ready</text>
+    </Label>
+</VBox>
